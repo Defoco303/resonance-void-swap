@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虚痕の召喚 色交換の練習</title>
+<meta name="claude:search" content="スタレゾのダンジョン「荒廃の庭」マスターのギミック、虚痕の召喚の練習ゲーム。頭上の白黒マーカーを見て、色を交換できる仲間を選び、一緒に沼に入る。夜の庭の戦場に4人のキャラが立つ画面で、時間制限と正解数の記録がある。マーカー交換クイズ、色合わせパズル。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b2115;--lift:#2a3320;--ink:#f3f1e4;--dim:#c3c8b1;--pur:#d77bff;--red:#ff5a4d;--ok:#8fe08a;--line:#4a573a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Yu Gothic UI",sans-serif;overflow-x:clip}
+header,main>section,footer{padding-inline:max(16px,calc((100vw - 1080px)/2))}
+header{padding-block:18px 12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(30px,5vw,44px)/1.1 "Zen Antique","Yu Mincho",serif;margin:0}
+h2{font:400 26px/1.2 "Zen Antique","Yu Mincho",serif;margin:0 0 12px}
+p{margin:0}
+.score{display:flex;gap:18px;font-size:14px;color:var(--dim)}.score b{display:block;font-size:24px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;padding-block:0 12px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}legend{float:left;font-size:14px;color:var(--dim);margin-right:8px}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px}
+input:checked+span{background:var(--ink);color:#1b2115;border-color:var(--ink);font-weight:700}
+input:focus-visible+span,button:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
+#arena{position:relative;overflow:hidden;background:#3a4226;height:clamp(460px,66vh,560px)}
+#arena>svg{position:absolute;inset:0;width:100%;height:100%}
+#time{position:absolute;left:0;top:0;height:6px;width:100%;background:var(--red);transform-origin:left;z-index:3}
+.ask{position:absolute;top:16px;left:0;right:0;text-align:center;font-weight:700;font-size:17px;text-shadow:0 1px 3px #000;z-index:2;padding-inline:12px}
+.mates{position:absolute;left:50%;top:56px;width:min(100%,820px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.who{background:none;border:0;color:inherit;font:inherit;display:grid;justify-items:center;gap:3px;padding:6px 0;position:relative;z-index:1;transition:transform .55s ease-in-out}
+button.who{cursor:pointer;border-radius:10px}button.who:hover:enabled .tag{background:var(--ink);color:#1b2115}button.who:disabled{cursor:default}
+#me{position:absolute;left:50%;bottom:8px;margin-left:-70px;width:140px}
+.who svg{height:104px;width:90px;display:block}
+.tag{font-size:14px;padding:1px 10px;border-radius:4px;background:#12170dcc}
+.hit .tag{background:var(--ok);color:#12170d;font-weight:700}
+.marks{display:flex;gap:7px;padding:5px;border-radius:30px;background:#12170d99}
+.m{width:28px;height:28px;border-radius:50%;border:2px solid #9aa08a;display:grid;place-items:center;font-size:13px;font-weight:700;transition:background .3s,color .3s}
+.m.w{background:#fff;color:#333}.m.b{background:#0b0b0b;color:#ddd}.m.lock{box-shadow:0 0 0 4px var(--red)}
+#out{background:var(--lift);padding-block:20px 24px;min-height:250px}
+#out h2.ok{color:var(--ok)}#out h2.ng{color:#ff9c93}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center}
+.cmp{display:grid;grid-template-columns:auto 1fr 24px 1fr;gap:12px 10px;align-items:center;justify-items:center;font-size:15px;max-width:440px}.cmp .marks{background:none;padding:5px 4px}.cmp>:nth-child(4n+1){justify-self:start}
+.cmp i{font-style:normal;color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btns button{font:700 16px/1 inherit;font-family:inherit;min-height:46px;padding:0 22px;border-radius:6px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}.btns button:first-child{background:var(--ink);color:#1b2115}
+.how{padding-block:32px 36px}.how div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.how h3{margin:0 0 4px;font-size:19px}.how p{max-width:36em}
+footer{padding-block:18px 30px;font-size:14px;color:var(--dim);border-top:1px solid var(--line)}footer a{color:var(--ink)}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}.m{width:25px;height:25px}.marks{gap:6px}.score{gap:14px}.who svg{height:88px}#arena{height:440px}}
+@media(prefers-reduced-motion:reduce){.who,.m{transition:none}}
+</style></head><body>
+<header><h1>色交換の練習</h1><div class="score"><p><b id="s1">0 / 0</b>正解</p><p><b id="s2">0</b>連続</p><p><b id="s3">0</b>最高連続</p><p><b id="s4">–</b>平均秒</p></div></header>
+<main>
+<section class="bar">
+<fieldset><legend>時間</legend><label><input type="radio" name="t" id="t0" value="0" checked><span>なし</span></label><label><input type="radio" name="t" id="t15" value="15"><span>15秒</span></label><label><input type="radio" name="t" id="t8" value="8"><span>8秒</span></label></fieldset>
+<fieldset><legend>問題</legend><label><input type="radio" name="k" id="k0" value="0" checked><span>混ぜる</span></label><label><input type="radio" name="k" id="k1" value="1"><span>違う色1つ</span></label><label><input type="radio" name="k" id="k2" value="2"><span>違う色2つ</span></label></fieldset>
+</section>
+<div id="arena"><div id="time" hidden></div>
+<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a6b"/><stop offset="1" stop-color="#2f7df0"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3820"/><stop offset="1" stop-color="#4b5230"/></linearGradient></defs>
+<rect width="1000" height="560" fill="url(#g)"/><path id="fl" fill="#7cc4ff"/><ellipse cx="500" cy="420" rx="900" ry="330" fill="#bfe6ff"/><ellipse cx="500" cy="426" rx="900" ry="330" fill="url(#h)"/>
+<g fill="#5d683a"><ellipse cx="150" cy="330" rx="60" ry="7"/><ellipse cx="840" cy="300" rx="80" ry="8"/><ellipse cx="770" cy="480" rx="100" ry="10"/><ellipse cx="240" cy="500" rx="110" ry="11"/></g>
+<g id="pool"><ellipse cx="500" cy="330" rx="150" ry="42" fill="#1c0b2b" stroke="#d77bff" stroke-width="4"/><ellipse cx="500" cy="330" rx="104" ry="27" fill="#3b1260"/><path d="M462 330a38 34 0 0 1 76 0a38 10 0 0 1 -76 0" fill="#b04be8"/><path d="M476 322a26 24 0 0 1 24 -19" fill="none" stroke="#f6dcff" stroke-width="5" stroke-linecap="round"/></g></svg>
+<p class="ask" id="ask">一緒に沼に入る仲間を選ぶ</p><div class="mates" id="mates"></div><div class="who" id="me"></div></div>
+<section id="out" aria-live="polite"></section>
+<section class="how"><h2>探し方</h2><div>
+<section><h3>まず、自分の違う色を数える</h3><p>赤い輪のマーカーは、色が変わりません。輪と違う色がいくつあるかを数えます。沼に入ると、輪のない所は、相手の同じ位置の色になります。</p></section>
+<section><h3>違う色が1つ</h3><p>その位置に赤い輪がある人を探します。輪の色は、自分の輪と同じです。</p></section>
+<section><h3>違う色が2つ</h3><p>赤い輪が自分と同じ位置にあって、色が反対の人を探します。その人の残り2つは、自分の輪と同じ色です。</p></section>
+</div></section></main>
+<footer>スタレゾ「荒廃の庭」マスターのギミック「虚痕の召喚」の練習用です。非公式で、AIが作りました。制限時間は練習用の数字で、ゲーム内の時間に合わせたものではありません。「合う相手が必ず1人いる」という配り方は、推測です。ルールは、ゲーム内の説明と<a href="https://blueprotocol-fan.com/bpsr-s4-ruined-garden/">スタレゾふぁん！の図</a>をもとにしています。</footer>
+<script>{
+const $=i=>document.getElementById(i),P=['左','真ん中','右'],C={w:'白',b:'黒'},N=['弓使い','槍使い','杖使い'],R=n=>Math.floor(Math.random()*n),op=c=>c==='w'?'b':'w';
+const LOOK=[['#e9d27a','#3f9b55','bow'],['#b3262a','#8f2230','spear'],['#b9a7f0','#3b57b8','staff'],['#f4f0e6','#d08a2c','sword']];
+const swap=(a,b)=>({l:a.l,m:a.m.map((c,i)=>i===a.l?c:b.m[i])}),done=a=>a.m.every(c=>c===a.m[a.l]),bad=a=>[0,1,2].filter(i=>a.m[i]!==a.m[a.l]),fit=(a,b)=>done(swap(a,b))&&done(swap(b,a));
+function pair(k){const p=R(3),c=R(2)?'w':'b',d=op(c),a={l:p,m:[]},b={m:[]};
+ if(k===2){b.l=p;a.m=[0,1,2].map(i=>i===p?c:d);b.m=a.m.map(op)}
+ else{const q=(p+1+R(2))%3;b.l=q;a.m=[0,1,2].map(i=>i===q?d:c);b.m=[0,1,2].map(i=>i===p?d:c)}
+ return[a,b]}
+function make(kind){for(;;){const[me,a]=pair(kind||1+R(2)),[x,y]=pair(1+R(2)),o=[a,x,y];for(let i=2;i;i--){const j=R(i+1);[o[i],o[j]]=[o[j],o[i]]}if(o.filter(z=>fit(me,z)).length===1)return{me,o,ans:o.findIndex(z=>fit(me,z)),pick:null}}}
+let q,st={n:0,ok:0,run:0,best:0,sum:0},t0=0,tick=0,mode={t:0,k:0};
+try{st.best=+localStorage.getItem('kyokon-best')||0}catch{}
+const marks=a=>`<div class="marks" role="img" aria-label="${a.m.map((c,i)=>P[i]+C[c]+(i===a.l?'（赤い輪）':'')).join('、')}">${a.m.map((c,i)=>`<b class="m ${c}${i===a.l?' lock':''}">${C[c]}</b>`).join('')}</div>`;
+const gear={bow:'<path d="M74 34q18 24 0 50" fill="none" stroke="#e7c36a" stroke-width="4"/><path d="M74 34v50" stroke="#fff" stroke-width="1"/>',spear:'<path d="M76 104V22" stroke="#6b4a35" stroke-width="4"/><path d="M76 4l7 20h-14z" fill="#dfe7ee"/>',staff:'<path d="M76 104V28" stroke="#5c4630" stroke-width="4"/><circle cx="76" cy="20" r="9" fill="#7fd6ff"/>',sword:'<path d="M72 78L88 26l4 2-14 52z" fill="#e6edf2"/><path d="M66 74l18 7" stroke="#c9952f" stroke-width="5"/>'};
+const fig=([h,c,g])=>`<svg viewBox="0 0 100 112" aria-hidden="true"><ellipse cx="48" cy="106" rx="30" ry="5" fill="#0006"/>${gear[g]}<path d="M38 78h9v26h-11zM50 78h9l2 26h-11z" fill="#2b2a33"/><path d="M36 48h24l8 36H28z" fill="${c}"/><path d="M48 48h12l8 36H48z" fill="#0002"/><path d="M36 50L24 72M60 50L73 66" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="30" r="17" fill="#f6d3b8"/><path d="M29 36Q26 8 48 8t19 28l-6-14q-12 3-20-3-7 5-12 17z" fill="${h}"/><circle cx="42" cy="33" r="2.4" fill="#2a2320"/><circle cx="55" cy="33" r="2.4" fill="#2a2320"/></svg>`;
+const score=()=>{$('s1').textContent=st.ok+' / '+st.n;$('s2').textContent=st.run;$('s3').textContent=st.best;$('s4').textContent=st.ok?(st.sum/st.ok).toFixed(1):'–'};
+function draw(){$('mates').innerHTML=q.o.map((a,i)=>`<button class="who" id="b${i}">${marks(a)}${fig(LOOK[i])}<span class="tag">${N[i]}</span></button>`).join('');$('me').innerHTML=marks(q.me)+fig(LOOK[3])+'<span class="tag">自分</span>';q.o.forEach((_,i)=>$('b'+i).onclick=()=>pick(i));const m=$('me').style;m.transition='none';m.transform='';$('me').offsetWidth;m.transition=''}
+function next(same){clearInterval(tick);q=same?{...q,pick:null}:make(mode.k);draw();$('ask').textContent='一緒に沼に入る仲間を選ぶ';
+ $('out').innerHTML='<h2>赤い輪の色に、3つともそろえる</h2><p>自分の頭の上と、仲間の頭の上を見くらべて、仲間を押します。キーボードは、左から1・2・3です。</p>';if($('arena').getBoundingClientRect().top<0)$('arena').scrollIntoView({block:'start'});start()}
+function start(){t0=performance.now();$('time').hidden=!mode.t;if(mode.t)tick=setInterval(()=>{const r=1-(performance.now()-t0)/1000/mode.t;$('time').style.transform=`scaleX(${Math.max(0,r)})`;if(r<=0)pick(-1)},50)}
+function why(){const p=q.o[q.ans],n=N[q.ans],b=bad(q.me),c=C[q.me.m[q.me.l]];return b.length===1?`自分の違う色は、${P[b[0]]}だけ。${n}は、${P[b[0]]}に${c}の赤い輪があるので、そこに${c}がもらえます。`:`自分の違う色は2つ。${n}は、赤い輪が同じ${P[p.l]}で、色が反対。残り2つが${c}なので、まとめてもらえます。`}
+function pick(i){if(q.pick!==null)return;q.pick=i;clearInterval(tick);const s=(performance.now()-t0)/1000,ok=i===q.ans;st.n++;if(ok){st.ok++;st.run++;st.sum+=s;st.best=Math.max(st.best,st.run);try{localStorage.setItem('kyokon-best',st.best)}catch{}}else st.run=0;score();show(i,s)}
+function show(i,s){const ok=i===q.ans;q.o.forEach((_,j)=>$('b'+j).disabled=true);$('b'+q.ans).classList.add('hit');$('b'+q.ans).querySelector('.tag').textContent=N[q.ans]+'が正解';
+ let html='';if(i>=0){const a=swap(q.me,q.o[i]),b=swap(q.o[i],q.me),pool=$('pool').getBoundingClientRect(),go=(e,dx)=>{const r=e.getBoundingClientRect();e.style.transform=`translate(${pool.left+pool.width/2+dx-r.left-r.width/2}px,${pool.top+pool.height*.62-r.bottom+58}px)`;e.style.zIndex=2};
+  go($('b'+i),62);go($('me'),-62);setTimeout(()=>{if(q.pick!==i||!$('b'+i).disabled)return;$('me').querySelector('.marks').outerHTML=marks(a);$('b'+i).querySelector('.marks').outerHTML=marks(b)},600);
+    html=`<div class="cmp"><span>自分</span>${marks(q.me)}<i>→</i>${marks(a)}<span>${N[i]}</span>${marks(q.o[i])}<i>→</i>${marks(b)}</div>`;
+  var miss=ok?'':done(a)?`自分はそろいますが、${N[i]}がそろいません。`:`自分の${bad(a).map(j=>P[j]).join('と')}が${C[op(a.m[a.l])]}で、そろいません。`}
+ $('ask').textContent=ok?'2人ともそろった':i<0?'時間切れ':'そろわなかった';
+ $('out').innerHTML=`<div class="res"><div><h2 class="${ok?'ok':'ng'}">${ok?`正解、${s.toFixed(1)}秒`:i<0?'時間切れ':'この2人では、そろわない'}</h2><p>${miss||''}${ok?'':'正解は'+N[q.ans]+'。'}${why()}</p><div class="btns"><button id="nx">次の問題</button>${ok?'':'<button id="re">同じ問題をもう一度</button>'}</div></div>${html}</div>`;
+ $('nx').onclick=()=>next();if($('re'))$('re').onclick=()=>next(true);$('nx').focus({preventScroll:true});setTimeout(()=>{if(q.pick===i)$('out').scrollIntoView({block:'nearest'})},i<0?0:1100)}
+document.querySelectorAll('fieldset input').forEach(e=>e.onchange=()=>{mode[e.name]=+e.value;next()});
+addEventListener('keydown',e=>{if(e.target.type!=='radio'&&'123'.includes(e.key)&&q&&q.pick===null)pick(e.key-1)});
+$('fl').setAttribute('d','M0 220'+Array.from({length:26},(_,i)=>`Q${i*40+6} ${150-(i*37%70)} ${i*40+18} ${60+(i*53%80)}Q${i*40+30} 170 ${i*40+40} 220`).join('')+'V320H0z');
+const boot=d=>{if(d&&d.st)st=d.st;if(d&&d.mode){mode=d.mode;$('t'+mode.t).checked=$('k'+mode.k).checked=true}score();next()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,mode}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
